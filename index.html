@@ -11,22 +11,431 @@
 
 <title>PJANE</title>
 
-<link rel="manifest" href="manifest.json" />
-<link rel="apple-touch-icon" href="icons/icon.svg" />
-<link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+<!-- PWA Manifest Inline -->
+<link rel="manifest" href='data:application/manifest+json,{"name":"PJANE","short_name":"PJANE","start_url":".","display":"standalone","background_color":"%232D2D34","theme_color":"%232D2D34","icons":[{"src":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjIwIiBmaWxsPSIjMkQyRDM0Ii8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJQb3BwaW5zLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjUwIiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iI0I3QjZDMSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZHk9Ii4zNWVtIj5QPC90ZXh0Pjwvc3ZnPg==","sizes":"192x192","type":"image/svg+xml"}]}' />
 
+<!-- Fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
-<link rel="stylesheet" href="styles.css" />
+<style>
+  /* ============ CSS STYLES ============ */
+  :root {
+    --bg: #2D2D34;
+    --text: #FFFFFF;
+    --text-muted: #B7B6C1;
+    --primary: #B7B6C1;
+    --primary-text: #2D2D34;
+    --glass: rgba(183, 182, 193, 0.08);
+    --glass-border: rgba(183, 182, 193, 0.15);
+    --radius-lg: 24px;
+    --radius-md: 16px;
+    --radius-sm: 12px;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: 16px;
+    gap: 16px;
+    background-image: 
+      radial-gradient(circle at 15% 50%, rgba(183, 182, 193, 0.08), transparent 25%),
+      radial-gradient(circle at 85% 30%, rgba(183, 182, 193, 0.08), transparent 25%);
+  }
+
+  /* Glassmorphism utility */
+  .glass {
+    background: var(--glass);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+  }
+
+  .app {
+    max-width: 600px;
+    margin: 0 auto;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    flex: 1;
+  }
+
+  /* Header */
+  .app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .logo {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: var(--primary-text);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 20px;
+  }
+
+  .brand-text h1 {
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+
+  .brand-text p {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  .icon-btn {
+    background: transparent;
+    border: none;
+    color: var(--text);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .icon-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  /* Cards */
+  .card {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .field-label {
+    font-size: 14px;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+
+  .input-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  input[type="url"] {
+    width: 100%;
+    background: rgba(0, 0, 0, 0.2);
+    border: none;
+    border-radius: var(--radius-md);
+    padding: 16px;
+    color: var(--text);
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: box-shadow 0.2s;
+  }
+
+  input[type="url"]:focus {
+    box-shadow: 0 0 0 2px var(--primary);
+  }
+
+  .row {
+    display: flex;
+    gap: 12px;
+  }
+
+  button {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    border-radius: var(--radius-md);
+    padding: 16px 20px;
+    border: none;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.1s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  button:active {
+    transform: scale(0.98);
+  }
+
+  .primary {
+    background: var(--primary);
+    color: var(--primary-text);
+  }
+
+  .secondary, .ghost {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--text);
+  }
+
+  .grow { flex: 1; }
+  .wide { width: 100%; }
+
+  .status {
+    font-size: 13px;
+    color: var(--text-muted);
+    text-align: center;
+    min-height: 20px;
+  }
+
+  /* Preview Card */
+  .preview-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .preview-head h2 {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .pill {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    white-space: nowrap;
+  }
+
+  .preview-body {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    max-height: 200px;
+    overflow-y: auto;
+    mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
+  }
+
+  .action-bar {
+    position: sticky;
+    bottom: 16px;
+    margin-top: auto;
+  }
+
+  /* Footer */
+  .app-foot {
+    text-align: center;
+    font-size: 12px;
+    color: var(--text-muted);
+    padding: 20px 0;
+  }
+
+  /* Backdrop & Sheets */
+  .backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+    z-index: 40;
+  }
+
+  .sheet {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    border-radius: 32px 32px 0 0;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    transform: translateY(100%);
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+
+  .sheet.active {
+    transform: translateY(0);
+  }
+
+  .sheet-handle {
+    width: 40px;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 2px;
+    margin: 0 auto 8px;
+  }
+
+  .sheet-title {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  textarea {
+    width: 100%;
+    height: 150px;
+    background: rgba(0, 0, 0, 0.2);
+    border: none;
+    border-radius: var(--radius-md);
+    padding: 16px;
+    color: var(--text);
+    font-family: 'Poppins', sans-serif;
+    resize: none;
+    outline: none;
+  }
+
+  /* Settings */
+  .setting {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  .setting-label span {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .setting-label small {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  .seg {
+    display: flex;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: var(--radius-sm);
+    padding: 4px;
+  }
+
+  .seg-btn {
+    padding: 8px 16px;
+    font-size: 12px;
+    background: transparent;
+    color: var(--text-muted);
+  }
+
+  .seg-btn.active {
+    background: var(--primary);
+    color: var(--primary-text);
+  }
+
+  .switch {
+    width: 50px;
+    height: 28px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 20px;
+    position: relative;
+    padding: 0;
+    border: none;
+  }
+
+  .switch span {
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    width: 20px;
+    height: 20px;
+    background: white;
+    border-radius: 50%;
+    transition: 0.2s;
+  }
+
+  .switch[aria-checked="true"] {
+    background: var(--primary);
+  }
+
+  .switch[aria-checked="true"] span {
+    transform: translateX(22px);
+    background: var(--primary-text);
+  }
+
+  /* Loader */
+  .loader {
+    position: fixed;
+    inset: 0;
+    background: rgba(45, 45, 52, 0.8);
+    backdrop-filter: blur(8px);
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .loader-card {
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .spinner {
+    width: 40px;
+    height: 40px;
+    border: 3px solid rgba(183, 182, 193, 0.3);
+    border-top-color: var(--primary);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+  }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    bottom: 100px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 12px 24px;
+    font-size: 14px;
+    font-weight: 500;
+    z-index: 200;
+    border-radius: 30px;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+</style>
 </head>
 
 <body>
-
-<!-- ============ APP ============ -->
 <main class="app">
-
   <!-- Header -->
   <header class="app-header glass">
     <div class="brand">
@@ -39,8 +448,7 @@
     <button class="icon-btn" id="settingsBtn" aria-label="Settings">
       <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
         <circle cx="12" cy="12" r="3.2" fill="currentColor"/>
-        <path d="M12 3.5v2.2M12 18.3v2.2M20.5 12h-2.2M5.7 12H3.5M18 6l-1.6 1.6M7.6 16.4 6 18M18 18l-1.6-1.6M7.6 7.6 6 6"
-              stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M12 3.5v2.2M12 18.3v2.2M20.5 12h-2.2M5.7 12H3.5M18 6l-1.6 1.6M7.6 16.4 6 18M18 18l-1.6-1.6M7.6 7.6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
       </svg>
     </button>
   </header>
@@ -48,22 +456,18 @@
   <!-- Link card -->
   <section class="card glass">
     <label class="field-label" for="url">Article link</label>
-
     <div class="input-wrap">
-      <input id="url" type="url" inputmode="url" autocomplete="off" spellcheck="false"
-             placeholder="https://example.com/article" />
+      <input id="url" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://example.com/article" />
       <button class="icon-btn ghost" id="clearBtn" aria-label="Clear" hidden>
         <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
           <path d="M7 7l10 10M17 7L7 17" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
         </svg>
       </button>
     </div>
-
     <div class="row">
       <button class="primary grow" id="convertBtn">Convert to PDF</button>
       <button class="secondary" id="pasteBtn">Paste text</button>
     </div>
-
     <p class="status" id="status" role="status" aria-live="polite"></p>
   </section>
 
@@ -79,8 +483,7 @@
   <div class="action-bar" id="actionBar" hidden>
     <button class="primary wide" id="downloadBtn">
       <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="margin-right:8px">
-        <path d="M12 4v10m0 0 3.6-3.6M12 14l-3.6-3.6M5 18h14"
-              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <path d="M12 4v10m0 0 3.6-3.6M12 14l-3.6-3.6M5 18h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
       </svg>
       Download PDF
     </button>
@@ -89,11 +492,11 @@
   <footer class="app-foot">PJANE · quietly turning pages into files</footer>
 </main>
 
-<!-- ============ BACKDROP ============ -->
+<!-- Backdrop -->
 <div class="backdrop" id="backdrop" hidden></div>
 
-<!-- ============ PASTE SHEET ============ -->
-<div class="sheet glass" id="pasteSheet" role="dialog" aria-modal="true" aria-label="Paste article text" hidden>
+<!-- Paste Sheet -->
+<div class="sheet glass" id="pasteSheet" role="dialog" aria-modal="true" hidden>
   <div class="sheet-handle"></div>
   <h2 class="sheet-title">Paste article text</h2>
   <textarea id="pasteText" placeholder="Paste the article text here…"></textarea>
@@ -103,22 +506,20 @@
   </div>
 </div>
 
-<!-- ============ SETTINGS SHEET ============ -->
-<div class="sheet glass" id="settingsSheet" role="dialog" aria-modal="true" aria-label="Settings" hidden>
+<!-- Settings Sheet -->
+<div class="sheet glass" id="settingsSheet" role="dialog" aria-modal="true" hidden>
   <div class="sheet-handle"></div>
   <h2 class="sheet-title">Settings</h2>
-
   <div class="setting">
     <div class="setting-label">
       <span>PDF theme</span>
       <small>Colour of the exported document</small>
     </div>
     <div class="seg" id="themeSeg">
-      <button class="seg-btn" data-theme="dark">Dark</button>
+      <button class="seg-btn active" data-theme="dark">Dark</button>
       <button class="seg-btn" data-theme="light">Light</button>
     </div>
   </div>
-
   <div class="setting">
     <div class="setting-label">
       <span>Include images</span>
@@ -126,11 +527,10 @@
     </div>
     <button class="switch" id="imagesToggle" role="switch" aria-checked="false"><span></span></button>
   </div>
-
   <button class="primary wide" data-close="settingsSheet">Done</button>
 </div>
 
-<!-- ============ LOADER ============ -->
+<!-- Loader -->
 <div class="loader" id="loader" hidden>
   <div class="loader-card glass">
     <div class="spinner"></div>
@@ -138,10 +538,235 @@
   </div>
 </div>
 
-<!-- ============ TOAST ============ -->
+<!-- Toast -->
 <div class="toast glass" id="toast" hidden></div>
 
-<script src="https://cdn.jsdelivr.net/npm/html2pdf.js@0.10.1/dist/html2pdf.bundle.min.js" defer></script>
-<script src="app.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/html2pdf.js@0.10.1/dist/html2pdf.bundle.min.js"></script>
+<script>
+  /* ============ JAVASCRIPT LOGIC ============ */
+  document.addEventListener('DOMContentLoaded', () => {
+    // UI Elements
+    const urlInput = document.getElementById('url');
+    const convertBtn = document.getElementById('convertBtn');
+    const pasteBtn = document.getElementById('pasteBtn');
+    const clearBtn = document.getElementById('clearBtn');
+    const status = document.getElementById('status');
+    
+    const previewCard = document.getElementById('previewCard');
+    const docTitle = document.getElementById('docTitle');
+    const metaInfo = document.getElementById('metaInfo');
+    const previewBody = document.getElementById('previewBody');
+    const actionBar = document.getElementById('actionBar');
+    const downloadBtn = document.getElementById('downloadBtn');
+
+    // Sheets & Modals
+    const backdrop = document.getElementById('backdrop');
+    const pasteSheet = document.getElementById('pasteSheet');
+    const settingsSheet = document.getElementById('settingsSheet');
+    const settingsBtn = document.getElementById('settingsBtn');
+    const usePastedBtn = document.getElementById('usePastedBtn');
+    const pasteText = document.getElementById('pasteText');
+    
+    // Loader & Toast
+    const loader = document.getElementById('loader');
+    const loaderText = document.getElementById('loaderText');
+    const toast = document.getElementById('toast');
+
+    // State
+    let currentArticle = null;
+
+    // Register Service Worker for PWA
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js').catch(() => console.log('SW registration failed'));
+    }
+
+    // Helper: Show Toast
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.hidden = false;
+      setTimeout(() => { toast.hidden = true; }, 3000);
+    }
+
+    // Helper: Show/Hide Loader
+    function toggleLoader(show, text = 'Preparing PDF…') {
+      loaderText.textContent = text;
+      loader.hidden = !show;
+    }
+
+    // Helper: Open/Close Sheets
+    function openSheet(sheet) {
+      backdrop.hidden = false;
+      sheet.hidden = false;
+      requestAnimationFrame(() => sheet.classList.add('active'));
+    }
+
+    function closeSheet(sheet) {
+      sheet.classList.remove('active');
+      setTimeout(() => {
+        sheet.hidden = true;
+        backdrop.hidden = true;
+      }, 300);
+    }
+
+    // Event Listeners for Modals
+    backdrop.addEventListener('click', () => {
+      closeSheet(pasteSheet);
+      closeSheet(settingsSheet);
+    });
+
+    document.querySelectorAll('[data-close]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const sheetId = btn.getAttribute('data-close');
+        closeSheet(document.getElementById(sheetId));
+      });
+    });
+
+    settingsBtn.addEventListener('click', () => openSheet(settingsSheet));
+    pasteBtn.addEventListener('click', () => openSheet(pasteSheet));
+
+    // Input Clear
+    urlInput.addEventListener('input', () => {
+      clearBtn.hidden = !urlInput.value;
+    });
+    clearBtn.addEventListener('click', () => {
+      urlInput.value = '';
+      clearBtn.hidden = true;
+    });
+
+    // Handle Paste Text
+    usePastedBtn.addEventListener('click', () => {
+      const text = pasteText.value.trim();
+      if (!text) return showToast('Please paste some text first.');
+      
+      currentArticle = {
+        title: 'Pasted Article',
+        text: text,
+        host: 'manual'
+      };
+      
+      renderPreview(currentArticle);
+      closeSheet(pasteSheet);
+      pasteText.value = '';
+      showToast('Text ready to convert!');
+    });
+
+    // Convert Link Logic
+    convertBtn.addEventListener('click', async () => {
+      const url = urlInput.value.trim();
+      if (!url) return showToast('Please enter a URL first.');
+
+      toggleLoader(true, 'Fetching article...');
+      
+      try {
+        // Using a public CORS proxy for demonstration
+        const proxyUrl = `https://api.allorigins.win/get?url=${encodeURIComponent(url)}`;
+        const response = await fetch(proxyUrl);
+        const data = await response.json();
+        
+        if (!data.contents) throw new Error('Could not fetch page');
+        
+        const parser = new DOMParser();
+        const doc = parser.parseFromString(data.contents, 'text/html');
+        
+        // Basic extraction logic
+        const title = doc.querySelector('title')?.innerText || 'Untitled Article';
+        const host = new URL(url).hostname;
+        
+        // Try to find the main article content
+        let articleText = '';
+        const articleEl = doc.querySelector('article') || doc.querySelector('main') || doc.body;
+        articleText = articleEl.innerText.replace(/\s+/g, ' ').trim();
+
+        if (articleText.length < 100) {
+          throw new Error('Could not extract enough text.');
+        }
+
+        currentArticle = {
+          title: title,
+          text: articleText,
+          host: host
+        };
+
+        renderPreview(currentArticle);
+        showToast('Article extracted successfully!');
+
+      } catch (err) {
+        console.error(err);
+        showToast('Failed to fetch. Try pasting text instead.');
+      } finally {
+        toggleLoader(false);
+      }
+    });
+
+    // Render Preview
+    function renderPreview(article) {
+      docTitle.textContent = article.title;
+      metaInfo.textContent = article.host;
+      previewBody.textContent = article.text.substring(0, 300) + '...';
+      
+      previewCard.hidden = false;
+      actionBar.hidden = false;
+      
+      // Auto scroll to preview
+      setTimeout(() => {
+        previewCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 100);
+    }
+
+    // Download PDF Logic
+    downloadBtn.addEventListener('click', () => {
+      if (!currentArticle) return;
+      
+      toggleLoader(true, 'Generating PDF...');
+      
+      const isDark = document.querySelector('[data-theme="dark"]').classList.contains('active');
+      
+      // Create a container for the PDF
+      const element = document.createElement('div');
+      element.innerHTML = `
+        <h1 style="font-size: 24px; margin-bottom: 8px;">${currentArticle.title}</h1>
+        <p style="color: #666; font-size: 12px; margin-bottom: 24px;">Source: ${currentArticle.host}</p>
+        <p style="font-size: 14px; line-height: 1.6; white-space: pre-wrap;">${currentArticle.text}</p>
+      `;
+      
+      // Styling for PDF
+      element.style.padding = '40px';
+      element.style.fontFamily = 'Poppins, sans-serif';
+      element.style.backgroundColor = isDark ? '#2D2D34' : '#FFFFFF';
+      element.style.color = isDark ? '#FFFFFF' : '#2D2D34';
+      element.style.width = '100%';
+
+      const opt = {
+        margin: 10,
+        filename: `${currentArticle.title.replace(/[^a-z0-9]/gi, '_').toLowerCase()}.pdf`,
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: { scale: 2, useCORS: true },
+        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+      };
+
+      html2pdf().set(opt).from(element).save().then(() => {
+        toggleLoader(false);
+        showToast('PDF Downloaded!');
+      }).catch(err => {
+        console.error(err);
+        toggleLoader(false);
+        showToast('Error generating PDF.');
+      });
+    });
+
+    // Settings Toggles
+    document.querySelectorAll('.seg-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+
+    document.getElementById('imagesToggle').addEventListener('click', function() {
+      const isChecked = this.getAttribute('aria-checked') === 'true';
+      this.setAttribute('aria-checked', !isChecked);
+    });
+  });
+</script>
 </body>
-  </html>
+</html>
