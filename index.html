@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#2D2D34" />
+<meta name="description" content="PJANE turns any article into a clean, downloadable PDF." />
+<title>PJANE — Article to PDF</title>
+
+<link rel="manifest" href="./manifest.webmanifest" />
+<link rel="icon" href="./icon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="./icon.svg" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="PJANE" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="./styles.css" />
+
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script defer src="https://unpkg.com/@mozilla/readability@0.5.0/Readability.js"></script>
+<script defer src="./app.js"></script>
+</head>
+
+<body>
+  <div class="app">
+
+    <header class="head">
+      <div class="mark" aria-hidden="true">P</div>
+      <div>
+        <h1 class="wordmark">PJANE</h1>
+        <p class="tagline">Any article → a clean PDF.</p>
+      </div>
+    </header>
+
+    <main>
+      <!-- ── Source ───────────────────────────────────────────── -->
+      <section class="card">
+        <div class="seg" role="tablist" aria-label="Source">
+          <button class="seg__btn is-active" data-tab="link" role="tab" aria-selected="true" type="button">Link</button>
+          <button class="seg__btn" data-tab="text" role="tab" aria-selected="false" type="button">Text</button>
+        </div>
+
+        <div class="panel" data-panel="link">
+          <label class="label" for="url">Article link</label>
+          <input id="url" type="url" inputmode="url" autocomplete="off" spellcheck="false"
+                 placeholder="https://example.com/story" />
+          <p class="hint">PJANE pulls the readable article body — not the menus or ads.</p>
+        </div>
+
+        <div class="panel" data-panel="text" hidden>
+          <label class="label" for="title">Title <span class="opt">optional</span></label>
+          <input id="title" type="text" autocomplete="off" placeholder="Article title" />
+
+          <label class="label" for="text">Article text</label>
+          <textarea id="text" rows="7" placeholder="Paste the article here…"></textarea>
+        </div>
+      </section>
+
+      <!-- ── Options ──────────────────────────────────────────── -->
+      <section class="card">
+        <h2 class="card__title">Options</h2>
+
+        <div class="row">
+          <label class="label label--inline" for="size">Page size</label>
+          <select id="size">
+            <option value="a4">A4</option>
+            <option value="letter">Letter</option>
+          </select>
+        </div>
+
+        <div class="row">
+          <label class="label label--inline" for="images">Include images</label>
+          <label class="switch">
+            <input id="images" type="checkbox" />
+            <span class="switch__track"><span class="switch__thumb"></span></span>
+          </label>
+        </div>
+      </section>
+
+      <!-- ── Action ───────────────────────────────────────────── -->
+      <button id="make" class="btn btn--primary" type="button">Make PDF</button>
+
+      <div id="status" class="status" role="status" aria-live="polite" hidden>
+        <span class="status__dot" aria-hidden="true"></span>
+        <span id="statusText" class="status__text"></span>
+      </div>
+
+      <div id="actions" class="actions" hidden>
+        <button id="download" class="btn btn--primary" type="button">Download PDF</button>
+        <button id="share" class="btn btn--ghost" type="button" hidden>Share</button>
+      </div>
+    </main>
+
+    <footer class="foot">
+      <span>PJANE</span>
+      <span class="foot__dot">•</span>
+      <span>built for reading, not scrolling</span>
+    </footer>
+  </div>
+
+  <noscript>
+    <p style="padding:24px;font-family:sans-serif">PJANE needs JavaScript to build your PDF.</p>
+  </noscript>
+</body>
+</html>
